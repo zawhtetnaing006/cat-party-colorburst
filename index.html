@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat Party Colorburst</title>
+    <style>
+      :root {
+        --primary: #ff78c5;
+        --secondary: #ffd166;
+        --accent: #74c0ff;
+        --bg: #04030a;
+        --card: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.15);
+        --text: #f8f4ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", "Poppins", system-ui, sans-serif;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #1f1b35, #04030a 60%);
+        color: var(--text);
+      }
+      header {
+        padding: 3rem clamp(1rem, 4vw, 3.5rem);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      header::after {
+        content: "";
+        position: absolute;
+        inset: 1rem;
+        border-radius: 30px;
+        border: 1px solid var(--line);
+        pointer-events: none;
+      }
+      header h1 {
+        font-size: clamp(2.75rem, 6vw, 4rem);
+        margin-bottom: 0.25rem;
+      }
+      header p {
+        font-size: 1.25rem;
+        max-width: 720px;
+        margin: 0 auto 1.5rem;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.95rem 1.75rem;
+        border-radius: 999px;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: #120130;
+        box-shadow: 0 15px 35px rgba(255, 120, 197, 0.45);
+        border: none;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+      }
+      .cta:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+      .orbit {
+        position: absolute;
+        right: 10%;
+        top: 30%;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+        animation: floatOrbit 18s linear infinite;
+      }
+      @keyframes floatOrbit {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      main {
+        padding: 1rem clamp(1rem, 4vw, 3.5rem) 4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+      .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+      .section-title h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.7rem);
+      }
+      .pill {
+        padding: 0.3rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+      }
+      .gallery-card {
+        border-radius: 24px;
+        padding: 0.75rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        position: relative;
+      }
+      .gallery-card img {
+        width: 100%;
+        border-radius: 18px;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .gallery-card:hover img {
+        transform: scale(1.05);
+      }
+      .gallery-card h3 {
+        margin: 0.65rem 0 0.25rem;
+        font-size: 1.1rem;
+      }
+      .gallery-card p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+      .fact-card {
+        padding: 1.1rem;
+        background: linear-gradient(135deg, rgba(255, 183, 77, 0.2), rgba(116, 192, 255, 0.15));
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        position: relative;
+        overflow: hidden;
+      }
+      .fact-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.2), transparent 45%);
+        pointer-events: none;
+      }
+      .fact-card h3 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+      .fact-card p {
+        margin: 0.5rem 0 0;
+        font-size: 0.95rem;
+      }
+      .about {
+        background: linear-gradient(160deg, rgba(255, 120, 197, 0.25), rgba(116, 192, 255, 0.25));
+        border-radius: 30px;
+        padding: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 30px 60px rgba(4, 3, 10, 0.6);
+      }
+      .about h2 {
+        margin-top: 0;
+      }
+      footer {
+        padding: 1.5rem clamp(1rem, 4vw, 3.5rem);
+        text-align: center;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      @media (max-width: 640px) {
+        header {
+          padding: 2rem 1.25rem;
+        }
+        .cta {
+          width: 100%;
+          justify-content: center;
+        }
+        main {
+          padding-bottom: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="orbit"></div>
+      <h1>Cat Party Colorburst</h1>
+      <p>
+        Flip the switch to rainbow mode, invite your favorite felines, and dive into a gallery of Google-sourced
+        cat cuteness that brightens every scroll.
+      </p>
+      <button class="cta">Start the Cat Parade 🎉</button>
+    </header>
+    <main>
+      <section>
+        <div class="section-title">
+          <h2>Google Cat Gallery</h2>
+          <span class="pill">Powered by Google imagery</span>
+        </div>
+        <div class="gallery">
+          <article class="gallery-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_QJFn46F9d6R2jLhaaSpb-PK7V62gknhdDLqgqqWtKak0PcWeVZ4EgLnIcfw&s" alt="cat stretching">
+            <h3>Stretch &amp; Sparkle</h3>
+            <p>Morning yoga sessions never looked this glamorous.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDUZMYFdJ4qbdwlo1UlXbF0cQrVO0MM8KC4kCYMqyOq4v2_BpxLDlf0HhbxA&s" alt="cat eyes">
+            <h3>Neon Stargazer</h3>
+            <p>Those eyes were clearly built for cosmic laser pointers.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC_X2VikmGYmn5qKxUTRM8N8MgclTmxDhdanI0u0oLSmuWwkc_6Czer9BwbA&s" alt="cat cuddle">
+            <h3>Glow Cuddle</h3>
+            <p>Soft, plush, and glowing goals for your cuddle dashboard.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiucJSuBRb2khqu-g56CoEBf4em9SJ37x975Pi45JYuFy7bW2T-RUNR93KqTs&s" alt="cat in flowers">
+            <h3>Floral Floof</h3>
+            <p>Blooming with curiosity in technicolor petals.</p>
+          </article>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <h2>Fun Cat Facts</h2>
+          <span class="pill">purrfect knowledge</span>
+        </div>
+        <div class="facts">
+          <article class="fact-card">
+            <h3>70</h3>
+            <p>Average number of times a cat purrs per minute when fully content.</p>
+          </article>
+          <article class="fact-card">
+            <h3>Google's Cat Pix</h3>
+            <p>These snapshots come from Google Image search thumbnails, curated into this colorful carnival.</p>
+          </article>
+          <article class="fact-card">
+            <h3>Cat Gradient</h3>
+            <p>Every boarding pass to Cat Party Colorburst includes a rainbow gradient to match those googly eyes.</p>
+          </article>
+        </div>
+      </section>
+      <section class="about">
+        <h2>What is Cat Party Colorburst?</h2>
+        <p>
+          A celebration of every whisker twitch and glittering paw step. This mini site layers bold gradients, playful
+          typography, and whimsical facts to highlight cats sourced straight from Google Image capsules.
+          Bookmark it, share it, or play the cat gong whenever you need a smile.
+        </p>
+      </section>
+    </main>
+    <footer>Cat Party Colorburst · Love from the digital catwalk.</footer>
+  </body>
+</html>
